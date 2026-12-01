@@ -133,9 +133,21 @@ function setBusy(value) {
 
 // Fetch JSON using GET and async/await, including HTTP error handling.
 async function fetchJSON(url) {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return await response.json();
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(url, {
+      signal: controller.signal,
+      referrerPolicy: "no-referrer"
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return await response.json();
+  } catch (error) {
+    console.error("Open-Meteo request failed:", url, error);
+    throw error;
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 // Use the first Open-Meteo endpoint to search up to five cities in Persian.
@@ -309,6 +321,7 @@ async function loadWeather(city) {
     }
   }
   displayWeather(city, data);
+  elements.input.value = city.name;
   rememberCity(city);
 }
 
@@ -370,12 +383,17 @@ function toggleUnit() {
   if (activeCity && activeWeather) displayWeather(activeCity, activeWeather);
 }
 
-// Register the UI events and restore saved preferences/history on startup.
-function initialize() {
+// Register the UI events and restore preferences, history and the last city.
+async function initialize() {
   elements.form.addEventListener("submit", handleSearch);
   elements.unitButton.addEventListener("click", toggleUnit);
   updateUnitButton();
   renderRecentCities();
+  if (recentCities.length > 0) {
+    const lastCity = recentCities[0];
+    elements.input.value = lastCity.name;
+    await selectCity(lastCity);
+  }
 }
 
 initialize();
