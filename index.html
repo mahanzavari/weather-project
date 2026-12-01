@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هوای شهر من</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>هوای شهر من</h1>
+      <p>وضعیت فعلی هوا و پیش‌بینی هفت روز آینده</p>
+    </header>
+
+    <!-- City search and temperature unit controls -->
+    <section class="panel" aria-label="جستجوی شهر">
+      <form id="search-form" novalidate>
+        <label for="city-input">نام شهر</label>
+        <div class="search-row">
+          <input id="city-input" type="text" placeholder="مثلاً تبریز یا Tabriz" autocomplete="off" dir="auto">
+          <button id="search-button" type="submit">جستجو</button>
+          <button id="unit-button" class="secondary" type="button">تغییر به فارنهایت</button>
+        </div>
+      </form>
+      <section id="recent-section" class="recent-section" hidden>
+        <h2>شهرهای اخیر</h2>
+        <div id="recent-cities" class="recent-list"></div>
+      </section>
+    </section>
+
+    <!-- All feedback is displayed in the page, not in alerts -->
+    <p id="message" class="message" role="status" aria-live="polite" hidden></p>
+    <section id="results-section" class="panel" hidden>
+      <h2>شهر مورد نظر را انتخاب کنید</h2>
+      <div id="city-results" class="result-list"></div>
+    </section>
+
+    <!-- Current weather and daily forecast -->
+    <section id="weather-section" aria-label="وضعیت هوا" hidden>
+      <article id="current-card" class="current-card">
+        <div>
+          <h2 id="city-name"></h2>
+          <p id="weather-description"></p>
+          <div class="temperature-row">
+            <span id="weather-icon" class="weather-icon" aria-hidden="true"></span>
+            <span id="current-temperature" class="current-temperature" dir="ltr"></span>
+          </div>
+        </div>
+        <dl class="weather-details">
+          <div><dt>دمای احساسی</dt><dd id="feels-like" dir="ltr"></dd></div>
+          <div><dt>رطوبت</dt><dd id="humidity" dir="ltr"></dd></div>
+          <div><dt>سرعت باد</dt><dd id="wind-speed" dir="ltr"></dd></div>
+        </dl>
+      </article>
+      <p id="cache-note" class="cache-note" hidden></p>
+      <h2 class="forecast-heading">پیش‌بینی هفت روز</h2>
+      <div id="forecast-grid" class="forecast-grid"></div>
+    </section>
+  </main>
+</body>
+</html>
